@@ -54,37 +54,50 @@ summary {
 }
 
 /* ok now the good stuff */
-html, body {
-  height: 100%;
-}
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 400;
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: auto 1.1fr auto;
-  gap: 0px 0px;
-  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "header"
+    "navigation"
     "main"
     "footer";
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+  max-width: 90rem;
+  min-height: 100vh;
+  margin: 0 auto;
 }
 
 .header { grid-area: header; }
 
-.main { grid-area: main; }
+.page-navigation { grid-area: navigation; }
+
+.main {
+  grid-area: main;
+  min-width: 0;
+}
 
 .footer { grid-area: footer; }
 
-header {
+.header {
   display: flex;
-  flex-flow: row wrap;
   justify-content: center;  
-  align-content: center;
+  align-items: center;
 }
 
-footer {
+.header h1 {
+  margin: 0;
+}
+
+.header img {
+  display: block;
+  width: clamp(10rem, 18vw, 14rem);
+  height: auto;
+}
+
+.footer {
   display: flex;
   justify-content: center;
 }
@@ -106,11 +119,14 @@ footer {
   --fluid-type-min-screen: 20;
   --fluid-type-max-screen: 88;
 
-  /* We multiply by 1rem to essentially stick a rem unit to a number. */
-  font-size: calc(
-    (var(--fluid-type-min-size) * 1rem) + (var(--fluid-type-max-size) - var(--fluid-type-min-size)) *
-      (100vw - (var(--fluid-type-min-screen) * 1rem)) /
-      (var(--fluid-type-max-screen) - var(--fluid-type-min-screen))
+  font-size: clamp(
+    calc(var(--fluid-type-min-size) * 1rem),
+    calc(
+      (var(--fluid-type-min-size) * 1rem) + (var(--fluid-type-max-size) - var(--fluid-type-min-size)) *
+        (100vw - (var(--fluid-type-min-screen) * 1rem)) /
+        (var(--fluid-type-max-screen) - var(--fluid-type-min-screen))
+    ),
+    calc(var(--fluid-type-max-size) * 1rem)
   );
 }
 
@@ -151,8 +167,74 @@ blockquote.fluid-type {
 body {
   background: #f3f3f3;
   color: #141414;
-  padding: 2rem 2rem 4rem;
-  line-height: 1.4;
+  box-sizing: border-box;
+  padding: clamp(1rem, 3vw, 2rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: #003c80;
+}
+
+a:focus-visible {
+  outline: 3px solid #003c80;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.75rem;
+  background: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.page-navigation {
+  align-self: start;
+  margin-block: 1rem 2rem;
+}
+
+.page-navigation nav {
+  border-block: 1px solid #aaa;
+  padding-block: 1rem;
+}
+
+.page-navigation h2 {
+  margin: 0 0 0.75rem;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.page-navigation ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.25rem 1rem;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.page-navigation li {
+  margin: 0;
+}
+
+.page-navigation a {
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+
+[id] {
+  scroll-margin-top: 1rem;
 }
 
 h1, h2, h3 {
@@ -203,8 +285,8 @@ article > * + * {
   background-color: transparent;
 }
 
-section {
-  margin-top: 0;
+article > section {
+  margin-block-start: 3rem;
 }
 
 hr {
@@ -227,8 +309,7 @@ section > a:first-of-type,
 section > h2 {
 	display: inline-flex;
 	margin: 0;
-  margin-block-start: 0; // seems to be in the browser by default
-  margin-block-end: 0 !important; // seems to be in the browser by default
+  margin-block: 0;
 }
 
 section > a:first-of-type {
@@ -240,11 +321,56 @@ section > a:first-of-type {
 	width: 24px;
 	justify-content: center;
 	text-decoration: none;
-  line-height: 1.2; // make it consistent with the h2
+  line-height: 1.2;
 }
 
-section > a:first-of-type::hover {
+section > a:first-of-type:hover {
 	text-decoration: underline;
 }
 
+section > a[href^="#"] + h2 + p {
+  margin-block-start: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  body {
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "navigation main"
+      "footer footer";
+  }
+
+  .page-navigation ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 80rem) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "navigation"
+      "main"
+      "footer";
+  }
+
+  .page-navigation nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .page-navigation h2 {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .page-navigation ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+}
 

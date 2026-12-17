@@ -23,10 +23,24 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="header">
-    <h1 class="fluid-type">Continuous Accessibility</h1>
+    <h1><img src="assets/images/accessibility.png" alt="Continuous Accessibility" width="500" height="500"></h1>
   </header>
-  <main class="main">
+  <aside class="page-navigation">
+    <nav aria-labelledby="page-navigation-heading">
+      <h2 id="page-navigation-heading">On this page</h2>
+      <ul>
+        <li><a href="#section-historical-challenges">Historical challenges</a></li>
+        <li><a href="#section-strategy">The strategy</a></li>
+        <li><a href="#section-existing-code">Existing code</a></li>
+        <li><a href="#section-future-code">Future code</a></li>
+        <li><a href="#section-metrics">Metrics</a></li>
+        <li><a href="#section-future-topics">Future topics</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="main-content" class="main" tabindex="-1">
     <article>
       <p class="intro"><b>Continuous Accessibility</b> is defined as the approach to ensuring that code intended to be
         displayed in browsers can be continuously checked and monitored for digital accessibility requirements through a
@@ -198,7 +212,6 @@
             check” or vice versa)</li>
           <li>Changes to the success criteria (as WCAG grows to include devices and not just web, etc.)</li>
         </ul>
-        </p>
         <hr>
         <h3 class="fluid-type">Metric: Audit Results
           <span class="subtitle fluid-type">Actionable Outcome(s): Problem Analysis, Trend Development</span>
@@ -224,7 +237,6 @@
               Automation Suppression Count (TASC)</b>: While the validity of suppressions should be examined, too many
             suppressions could be an indication that issues are being hidden instead of resolved.</li>
         </ul>
-        </p>
         <p>It is necessary to understand the audit process. This will show how the proposed metrics can be useful both
           now and in the long-term. Typically, manual testing is done on specific workflows for each product, and those
           numbers are then fed into an audit report. This means that it may be useless, at first, to have a process to
@@ -301,7 +313,7 @@
       <hr>
     </article>
     <article>
-      <h2 class="fluid-type">Future topics</h2>
+      <h2 id="section-future-topics" class="fluid-type">Future topics</h2>
       <p>Trend analysis, overall project health, continuous improvement (maintenance and support), and
         additional organizational challenges.</p>
       <hr>
